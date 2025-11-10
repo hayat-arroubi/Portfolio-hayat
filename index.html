@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hayat Arroubi - Software Engineering Student Portfolio">
+    <meta name="keywords" content="Software Engineering, Portfolio, Web Development, Morocco">
+    <meta name="author" content="Hayat Arroubi">
+    <title>Hayat Arroubi - Software Engineering Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero .contact-info {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero .contact-info a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            transition: border-color 0.3s;
+        }
+
+        .hero .contact-info a:hover {
+            border-color: white;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+        }
+
+        .education-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .education-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-left: 4px solid #764ba2;
+        }
+
+        .education-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .education-card h3 {
+            color: #764ba2;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-card .degree {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid #667eea;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .experience-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card .company {
+            color: #764ba2;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-card .date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 4px solid #667eea;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .project-card ul {
+            margin-left: 1.2rem;
+            color: #555;
+        }
+
+        .project-card li {
+            margin-bottom: 0.7rem;
+        }
+
+        .skills-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+
+        .skill-category h3 {
+            color: #667eea;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-category p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .language-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .language-card h3 {
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+        }
+
+        .language-card p {
+            color: #666;
+        }
+
+        .contact-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: transform 0.3s;
+        }
+
+        .contact-link:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                flex-direction: column;
+                padding: 1rem 0;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 0.5rem 2rem;
+            }
+
+            .section {
+                padding: 50px 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Hayat Arroubi</div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="#about" onclick="closeMenu()">About</a></li>
+                <li><a href="#education" onclick="closeMenu()">Education</a></li>
+                <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+                <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+                <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>Hayat Arroubi</h1>
+        <p class="subtitle">Software Engineering Student | Algorithm Enthusiast | Full-Stack Developer</p>
+        <p class="contact-info">
+            <a href="mailto:arroubihayte@gmail.com">arroubihayte@gmail.com</a> | +212 0603113666
+        </p>
+        <a href="#contact" class="btn">Get In Touch</a>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p>Hello! I'm Hayat Arroubi, a passionate Software Engineering student with strong foundations in algorithms, data structures, and software development. I have hands-on experience building optimized solutions through projects involving telecom network optimization, TSP algorithms, and full-stack web applications.</p>
+            
+            <p>I'm deeply passionate about transforming complex problems into efficient software solutions using systematic approaches and clean code practices. My academic focus centers on computational problem-solving with particular interest in optimization challenges and system design.</p>
+            
+            <p>I'm committed to continuous learning through hands-on projects, open-source contributions, and exploring emerging technologies. Currently seeking opportunities to apply my academic knowledge to real-world engineering challenges and contribute to innovative software solutions.</p>
+        </div>
+    </section>
+
+    <section id="education" class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="education-grid">
+            <div class="education-card">
+                <h3>ENSEM University</h3>
+                <p class="degree">Software Engineering Student (September 2024 – Present)</p>
+                <p>Pursuing a degree in Software Engineering with focus on algorithms, system design, and modern software development practices.</p>
+            </div>
+            <div class="education-card">
+                <h3>Mohammedia Higher School of Preparatory Classes</h3>
+                <p class="degree">Math & Physics (2023 – 2024)</p>
+                <p>Advanced preparatory program focusing on mathematics and physics fundamentals.</p>
+            </div>
+            <div class="education-card">
+                <h3>Ibn Tahir Higher School of Preparatory Classes</h3>
+                <p class="degree">Math & Physics (2022 – 2023)</p>
+                <p>Rigorous preparatory coursework in mathematics and physics.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <h2 class="section-title">Experience</h2>
+        <div class="experience-card">
+            <h3>Software Development Intern</h3>
+            <div class="company">OCP Group (Office Chérifien des Phosphates)</div>
+            <div class="date">July 13, 2025 - August 14, 2025 (1 month)</div>
+            <p>Gained valuable hands-on experience in a professional software development environment at one of Morocco's leading industrial companies. Collaborated with experienced developers, contributed to ongoing projects, and applied theoretical knowledge to practical engineering challenges in a real-world setting.</p>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>Traveling Salesman Problem (TSP) Implementation</h3>
+                <ul>
+                    <li>Developed an algorithm in C to solve the Traveling Salesman Problem (TSP), optimizing the minimal distance between cities</li>
+                    <li>Utilized graphs, adjacency matrices, and linked lists for efficient data representation</li>
+                    <li>Implemented pathfinding techniques and heuristics to enhance performance</li>
+                    <li>Focused on memory optimization and algorithmic efficiency</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>Telecom Infrastructure Optimization</h3>
+                <ul>
+                    <li>Designed a cost-effective solution for a telecom operator to cover 3 zones (A, B, C) using 2 possible antenna locations</li>
+                    <li>Evaluated installation costs and zone coverage to determine optimal antenna placement</li>
+                    <li>Applied problem-solving and optimization techniques to minimize costs while maximizing coverage</li>
+                    <li>Demonstrated practical application of algorithm design to real-world infrastructure challenges</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>School Website Project</h3>
+                <ul>
+                    <li>Designed and developed a responsive website for the school with an intuitive UI/UX</li>
+                    <li>Integrated student and teacher portals and provided essential institution information</li>
+                    <li>Used HTML, CSS, JavaScript, and PHP for backend functionality</li>
+                    <li>Ensured accessibility and optimized performance for a seamless user experience</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3>💻 Programming Languages</h3>
+                <p>Python, C, HTML, CSS, PHP, C++</p>
+            </div>
+
+            <div class="skill-category">
+                <h3>🎨 Software Design & Modeling</h3>
+                <p>UML, Merise (Database Modeling)</p>
+            </div>
+
+            <div class="skill-category">
+                <h3>🌐 Web Development</h3>
+                <p>Frontend (HTML, CSS, JavaScript), Backend (PHP)</p>
+            </div>
+
+            <div class="skill-category">
+                <h3>📊 Data Structures & Algorithms</h3>
+                <p>Graphs, Linked Lists, Adjacency Matrices</p>
+            </div>
+
+            <div class="skill-category">
+                <h3>🔧 Problem-Solving & Optimization</h3>
+                <p>Algorithm design, memory optimization</p>
+            </div>
+
+            <div class="skill-category">
+                <h3>🛠️ Tools & Technologies</h3>
+                <p>Git, GitHub, GitHub Desktop, VS Code, Linux</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="languages" class="section">
+        <h2 class="section-title">Languages</h2>
+        <div class="languages-grid">
+            <div class="language-card">
+                <h3>Arabic</h3>
+                <p>Native</p>
+            </div>
+            <div class="language-card">
+                <h3>French</h3>
+                <p>B1</p>
+            </div>
+            <div class="language-card">
+                <h3>English</h3>
+                <p>Fluent</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-content">
+            <p>I'm always interested in hearing about new opportunities, projects, and collaborations. Feel free to reach out!</p>
+            <div class="contact-links">
+                <a href="mailto:arroubihayte@gmail.com" class="contact-link">📧 Email Me</a>
+                <a href="tel:+212603113666" class="contact-link">📱 Call Me</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Hayat Arroubi. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
